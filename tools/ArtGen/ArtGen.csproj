@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Generates every image in Assets/ from code.
+       Run: tools/art.sh
+
+       References Game1.Defs, so the sprite enum, atlas layout and palette used to AUTHOR the
+       art are literally the same compiled symbols the renderer uses to READ it. Adding a
+       sprite is one enum entry plus one case here; nothing else needs editing. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Game1.ArtGen</RootNamespace>
+    <AssemblyName>ArtGen</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Game1.Defs/Game1.Defs.csproj" />
+  </ItemGroup>
+
+</Project>

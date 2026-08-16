@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Definitions shared by the game and the art generator: the atlas layout, the colour
+       type palettes are written in, and the position-addressable hashing/noise everything
+       procedural is built on.
+
+       Deliberately has NO dependencies (not even MonoGame) so tools/ArtGen can reference it
+       without dragging in a graphics stack. Anything both sides must agree on lives here so
+       the two can never drift apart. -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Game1.Defs</RootNamespace>
+    <AssemblyName>Game1.Defs</AssemblyName>
+  </PropertyGroup>
+
+</Project>

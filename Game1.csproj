@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RollForward>Major</RollForward>
+    <RootNamespace>Game1</RootNamespace>
+    <AssemblyName>Game1</AssemblyName>
+    <!-- No MonoGame.Content.Builder.Task on purpose: we bypass the content pipeline
+         and load every asset (PNG/TTF/WAV) at runtime. See README.md. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The atlas layout and palette, shared with tools/ArtGen so the generator and the
+         renderer cannot disagree about the art. -->
+    <ProjectReference Include="src/Game1.Defs/Game1.Defs.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- This project globs src/**, so exclude the sibling projects living under src/ and
+         tools/ — they are referenced or built separately, not compiled in here. -->
+    <Compile Remove="src/Game1.Defs/**" />
+    <Compile Remove="tools/**" />
+    <None Remove="tools/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
+    <PackageReference Include="FontStashSharp.MonoGame" Version="1.3.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ship raw assets (atlas, font, sounds) next to the binary; loaded at runtime, not
+         compiled to .xnb. Regenerate the images with tools/art.sh. -->
+    <None Include="Assets/**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
